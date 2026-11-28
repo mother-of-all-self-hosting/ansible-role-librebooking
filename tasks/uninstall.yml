@@ -79,6 +79,7 @@
               {{ librebooking_container_network }}
           register: librebooking_network_deletion_result
           changed_when: librebooking_container_network in librebooking_network_deletion_result.stdout
+          failed_when: librebooking_network_deletion_result.rc != 0 and 'not found' not in librebooking_network_deletion_result.stderr
 
 - name: Check existence of LibreBooking local path for configuration files
   ansible.builtin.stat:
