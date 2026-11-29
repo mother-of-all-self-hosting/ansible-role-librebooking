@@ -257,6 +257,8 @@ librebooking_environment_variables_lb_logging_sql: false
 # You may wish to allow it temporarily to register your admin account if you did not import sample data during the first installation
 librebooking_environment_variables_lb_registration_allow_self_registration: false
 
+librebooking_environment_variables_lb_script_url: "{{ librebooking_scheme }}://{{ librebooking_hostname }}{% if librebooking_path_prefix == '/' %}/Web{% else %}{{ librebooking_path_prefix }}/Web{% endif %}"
+
 # Additional environment variables.
 # Environment variable names follow the pattern: LB_<CONFIG_KEY_UPPERCASED>
 # See: https://librebooking.readthedocs.io/en/stable/BASIC-CONFIGURATION.html
