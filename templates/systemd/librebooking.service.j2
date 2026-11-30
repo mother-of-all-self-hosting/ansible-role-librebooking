@@ -1,7 +1,7 @@
 {#
 SPDX-FileCopyrightText: 2023 Slavi Pantaleev
 SPDX-FileCopyrightText: 2024 Nikita Chernyi
-SPDX-FileCopyrightText: 2025 Suguru Hirahara
+SPDX-FileCopyrightText: 2025, 2026 Suguru Hirahara
 SPDX-FileCopyrightText: 2026 shukon
 
 SPDX-License-Identifier: AGPL-3.0-or-later
@@ -52,7 +52,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% for arg in librebooking_container_extra_arguments %}
       {{ arg }} \
       {% endfor %}
-      {{ librebooking_container_image }} \
+      {{ librebooking_container_image_self_build_name if librebooking_container_image_self_build else librebooking_container_image }} \
       {% for arg in librebooking_process_extra_arguments %}
       {{ arg }} \
       {% endfor %}

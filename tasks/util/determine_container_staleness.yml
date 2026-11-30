@@ -43,7 +43,7 @@
     - name: Inspect LibreBooking container image
       vars:
         # The same image that the systemd service creates the container from.
-        image: "{{ librebooking_container_image }}"
+        image: "{{ librebooking_container_image_self_build_name if librebooking_container_image_self_build else librebooking_container_image }}"
       ansible.builtin.command:
         cmd: "{{ devture_systemd_docker_base_host_command_docker }} image inspect --format={{ '{{' }}.Id{{ '}}' }} {{ image }}"
       register: librebooking_container_staleness_image_inspect_result

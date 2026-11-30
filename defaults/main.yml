@@ -22,6 +22,9 @@ librebooking_uploads_reservation_path: "{{ librebooking_base_path }}/uploads/res
 # renovate: datasource=docker depName=librebooking/librebooking versioning=semver
 librebooking_version: 7.2.0
 
+# renovate: datasource=github-releases depName=librebooking/docker versioning=semver
+librebooking_docker_version: 3.6.1
+
 librebooking_uid: www-data
 librebooking_gid: www-data
 
@@ -40,7 +43,12 @@ librebooking_container_image_tag: "{{ librebooking_version }}"
 librebooking_container_image_registry_prefix: "{{ librebooking_container_image_registry_prefix_upstream }}"
 librebooking_container_image_registry_prefix_upstream: "{{ librebooking_container_image_registry_prefix_upstream_default }}"
 librebooking_container_image_registry_prefix_upstream_default: docker.io/
-# TODO: add tasks to self-build the image
+
+librebooking_container_image_self_build: false
+librebooking_container_image_self_build_name: "librebooking/docker:{{ librebooking_version }}"
+librebooking_container_image_self_build_repo: "https://github.com/librebooking/docker.git"
+librebooking_container_image_self_build_repo_version: "{{ librebooking_docker_version if librebooking_docker_version != 'latest' else 'main' }}"
+librebooking_container_image_self_build_src_files_path: "{{ librebooking_base_path }}/docker-src"
 
 # The base container network. It will be auto-created by this role if it doesn't exist already.
 librebooking_container_network: "{{ librebooking_identifier }}"
