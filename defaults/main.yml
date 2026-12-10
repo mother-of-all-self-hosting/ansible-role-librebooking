@@ -23,7 +23,7 @@ librebooking_uploads_reservation_path: "{{ librebooking_base_path }}/uploads/res
 librebooking_version: 8.0.0
 
 # renovate: datasource=github-releases depName=librebooking/docker versioning=semver
-librebooking_docker_version: 3.6.1
+librebooking_docker_version: 3.7.0
 
 librebooking_uid: www-data
 librebooking_gid: www-data
